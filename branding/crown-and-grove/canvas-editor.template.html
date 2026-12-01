@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crown &amp; Grove — Canvas Studio</title>
+<style>
+  :root { --charcoal:#1A1A1A; --gold:#D4AF37; --cream:#F7F4EC; --green:#1B4D3E; --line:#DDD8CC; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,sans-serif; background:#EEEAE2; color:var(--charcoal); height:100vh; display:flex; flex-direction:column; overflow:hidden; }
+  header { background:var(--charcoal); color:var(--gold); padding:12px 20px; display:flex; align-items:center; gap:18px; flex-shrink:0; }
+  header h1 { font-size:15px; margin:0; letter-spacing:.14em; text-transform:uppercase; }
+  header .tag { font-size:10px; letter-spacing:.16em; color:#8FB3A4; text-transform:uppercase; }
+  header .spacer { flex:1; }
+  header button { background:transparent; border:1px solid var(--gold); color:var(--gold); padding:7px 12px; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; cursor:pointer; border-radius:2px; }
+  header button:hover { background:var(--gold); color:var(--charcoal); }
+  .main { flex:1; display:flex; min-height:0; }
+  aside { width:210px; background:#fff; border-right:1px solid var(--line); padding:14px; overflow-y:auto; flex-shrink:0; }
+  aside.right { width:250px; border-right:0; border-left:1px solid var(--line); }
+  .group { margin-bottom:20px; }
+  .group h3 { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#999; border-bottom:1px solid var(--line); padding-bottom:7px; margin:0 0 10px; }
+  .btn { display:block; width:100%; text-align:left; background:var(--cream); border:1px solid var(--line); color:var(--charcoal); padding:8px 10px; font-size:12px; margin-bottom:6px; cursor:pointer; border-radius:2px; }
+  .btn:hover { border-color:var(--gold); background:#FBF9F4; }
+  .btn.gold { background:var(--charcoal); color:var(--gold); font-weight:700; border-color:var(--charcoal); }
+  .btn.gold:hover { background:var(--green); }
+  .btn.danger { color:#A33; }
+  .btn.small { display:inline-block; width:auto; font-size:11px; padding:6px 9px; margin:0 4px 4px 0; }
+  select,input[type=text],input[type=number],textarea { width:100%; font:inherit; font-size:12px; padding:6px 8px; border:1px solid var(--line); border-radius:2px; background:#fff; color:var(--charcoal); margin-bottom:6px; }
+  textarea { resize:vertical; min-height:56px; }
+  input[type=color] { width:100%; height:32px; border:1px solid var(--line); padding:2px; background:#fff; cursor:pointer; margin-bottom:6px; }
+  label.field { display:block; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#888; margin-bottom:2px; }
+  .swatches { display:flex; flex-wrap:wrap; gap:6px; }
+  .sw { width:26px; height:26px; border:2px solid #fff; box-shadow:0 0 0 1px var(--line); cursor:pointer; border-radius:2px; }
+  .sw:hover { box-shadow:0 0 0 2px var(--gold); }
+  .sw.checker { background-color:#fff; background-image:linear-gradient(45deg,#DDD 25%,transparent 25%),linear-gradient(-45deg,#DDD 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#DDD 75%),linear-gradient(-45deg,transparent 75%,#DDD 75%); background-size:10px 10px; background-position:0 0,0 5px,5px -5px,-5px 0; }
+  .stage { flex:1; display:flex; align-items:center; justify-content:center; padding:20px; overflow:auto; min-width:0; }
+  canvas { display:block; box-shadow:0 8px 30px rgba(0,0,0,.18); cursor:default; }
+  canvas.checker { background-color:#fff; background-image:linear-gradient(45deg,#E4E0D6 25%,transparent 25%),linear-gradient(-45deg,#E4E0D6 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#E4E0D6 75%),linear-gradient(-45deg,transparent 75%,#E4E0D6 75%); background-size:20px 20px; background-position:0 0,0 10px,10px -10px,-10px 0; }
+  footer { background:var(--charcoal); color:#8FB3A4; font-size:11px; padding:7px 20px; flex-shrink:0; display:flex; gap:20px; }
+  footer span b { color:var(--gold); font-weight:600; }
+  .hint { font-size:10px; color:#999; line-height:1.5; margin-top:8px; }
+  .empty { font-size:11px; color:#AAA; font-style:italic; padding:8px 0; }
+  .logoGrid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .logoGrid .btn { text-align:center; font-size:10px; padding:6px 3px; margin:0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Crown &amp; Grove — Canvas Studio</h1>
+  <span class="tag">Where strategy meets creation</span>
+  <span class="spacer"></span>
+  <button id="exportPng">Export PNG</button>
+  <button id="exportJpg">Export JPG</button>
+  <button id="saveJson">Save Design</button>
+  <button id="loadJson">Load Design</button>
+</header>
+<div class="main">
+  <aside>
+    <div class="group">
+      <h3>Canvas size</h3>
+      <select id="preset">
+        <option value="1080x1350">Poster / Portrait — 1080 × 1350</option>
+        <option value="1080x1080">Social Square — 1080 × 1080</option>
+        <option value="1920x1080">Desktop Wallpaper — 1920 × 1080</option>
+        <option value="1170x2532">Phone Wallpaper — 1170 × 2532</option>
+        <option value="2240x440">Wordmark Banner — 2240 × 440</option>
+      </select>
+      <div style="display:flex;gap:6px;align-items:center">
+        <input type="number" id="cw" value="1080" title="Width" />
+        <span style="font-size:11px;color:#999">×</span>
+        <input type="number" id="ch" value="1350" title="Height" />
+        <button class="btn small" id="applySize" style="width:auto;margin:0">Set</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Background</h3>
+      <div class="swatches" id="swatches">
+        <div class="sw checker" data-bg="transparent" title="Transparent"></div>
+        <div class="sw" data-bg="#FFFFFF" style="background:#FFFFFF" title="White"></div>
+        <div class="sw" data-bg="#F7F4EC" style="background:#F7F4EC" title="Cream"></div>
+        <div class="sw" data-bg="#1A1A1A" style="background:#1A1A1A" title="Charcoal"></div>
+        <div class="sw" data-bg="#1B4D3E" style="background:#1B4D3E" title="Forest"></div>
+        <div class="sw" data-bg="#D4AF37" style="background:#D4AF37" title="Gold"></div>
+      </div>
+      <input type="color" id="bgCustom" value="#F7F4EC" title="Custom background" />
+    </div>
+
+    <div class="group">
+      <h3>Add text</h3>
+      <button class="btn" data-add="heading">+ Heading</button>
+      <button class="btn" data-add="subheading">+ Subheading</button>
+      <button class="btn" data-add="body">+ Body text</button>
+    </div>
+
+    <div class="group">
+      <h3>Add logo</h3>
+      <div class="logoGrid">
+        <button class="btn" data-logo="primary">Primary</button>
+        <button class="btn" data-logo="dark">Gold / Dark</button>
+        <button class="btn" data-logo="mono">Mono</button>
+        <button class="btn" data-logo="wordmark">Wordmark</button>
+        <button class="btn" data-logo="lockupH">Lockup H</button>
+        <button class="btn" data-logo="lockupV">Lockup V</button>
+      </div>
+    </div>
+
+    <div class="group">
+      <h3>Add shape</h3>
+      <button class="btn small" data-add="rect">Rectangle</button>
+      <button class="btn small" data-add="ellipse">Circle</button>
+      <button class="btn small" data-add="line">Line</button>
+      <button class="btn small" id="uploadBtn">Upload image</button>
+      <input type="file" id="upload" accept="image/*" style="display:none" />
+    </div>
+
+    <div class="group">
+      <h3>Layers</h3>
+      <button class="btn small" id="layerUp">Bring forward</button>
+      <button class="btn small" id="layerDown">Send back</button>
+      <button class="btn small" id="duplicate">Duplicate</button>
+      <button class="btn small danger" id="delete">Delete</button>
+    </div>
+
+    <p class="hint">Click an item to select · drag to move · drag the corner handle to resize · double-click text to edit · Delete key removes · arrow keys nudge.</p>
+  </aside>
+
+  <div class="stage"><canvas id="canvas"></canvas></div>
+
+  <aside class="right">
+    <div class="group">
+      <h3>Properties</h3>
+      <div id="props"><div class="empty">Nothing selected. Click an element on the canvas.</div></div>
+    </div>
+  </aside>
+</div>
+<footer>
+  <span>Selected: <b id="selInfo">none</b></span>
+  <span>Elements: <b id="elCount">0</b></span>
+  <span>Canvas: <b id="dimInfo">1080 × 1350</b></span>
+</footer>
+
+<script>
+const LOGO_DATA = {
+  primary: "__LOGO_PRIMARY__",
+  dark: "__LOGO_DARK__",
+  mono: "__LOGO_MONO__",
+  wordmark: "__LOGO_WORDMARK__",
+  lockupH: "__LOGO_LOCKUP_H__",
+  lockupV: "__LOGO_LOCKUP_V__"
+};
+
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const stage = document.querySelector('.stage');
+
+const state = {
+  w: 1080, h: 1350,
+  bg: '#F7F4EC',
+  elements: [],
+  selected: null,
+  seq: 1
+};
+
+const imageCache = {};
+function getImage(src) {
+  if (!imageCache[src]) {
+    const im = new Image();
+    im.onload = render;
+    im.src = src;
+    imageCache[src] = im;
+  }
+  return imageCache[src];
+}
+
+function fitCanvas() {
+  const pad = 40;
+  const aw = stage.clientWidth - pad, ah = stage.clientHeight - pad;
+  const scale = Math.min(aw / state.w, ah / state.h, 1);
+  canvas.style.width = Math.round(state.w * scale) + 'px';
+  canvas.style.height = Math.round(state.h * scale) + 'px';
+}
+
+function bounds(e) {
+  if (e.type === 'text') {
+    ctx.save();
+    ctx.font = `${e.weight} ${e.size}px ${e.family}`;
+    ctx.letterSpacing = (e.spacing || 0) + 'px';
+    const lines = e.text.split('\n');
+    let w = 0;
+    lines.forEach(l => { w = Math.max(w, ctx.measureText(l).width); });
+    ctx.restore();
+    const h = lines.length * e.size * 1.22;
+    let x = e.x;
+    if (e.align === 'center') x -= w / 2;
+    if (e.align === 'right') x -= w;
+    return { x, y: e.y, w: Math.max(w, 4), h };
+  }
+  return { x: e.x, y: e.y, w: e.w, h: e.h };
+}
+
+function render() {
+  canvas.width = state.w;
+  canvas.height = state.h;
+  ctx.clearRect(0, 0, state.w, state.h);
+  if (state.bg !== 'transparent') {
+    ctx.fillStyle = state.bg;
+    ctx.fillRect(0, 0, state.w, state.h);
+  }
+  canvas.classList.toggle('checker', state.bg === 'transparent');
+
+  state.elements.forEach(e => {
+    ctx.save();
+    ctx.globalAlpha = e.opacity == null ? 1 : e.opacity;
+    if (e.type === 'text') {
+      ctx.fillStyle = e.color;
+      ctx.font = `${e.weight} ${e.size}px ${e.family}`;
+      ctx.textAlign = e.align;
+      ctx.textBaseline = 'top';
+      ctx.letterSpacing = (e.spacing || 0) + 'px';
+      e.text.split('\n').forEach((line, i) => ctx.fillText(line, e.x, e.y + i * e.size * 1.22));
+    } else if (e.type === 'image') {
+      const im = getImage(e.src);
+      if (im.complete && im.naturalWidth) ctx.drawImage(im, e.x, e.y, e.w, e.h);
+    } else if (e.type === 'rect') {
+      ctx.fillStyle = e.color;
+      ctx.fillRect(e.x, e.y, e.w, e.h);
+    } else if (e.type === 'ellipse') {
+      ctx.fillStyle = e.color;
+      ctx.beginPath();
+      ctx.ellipse(e.x + e.w / 2, e.y + e.h / 2, Math.abs(e.w / 2), Math.abs(e.h / 2), 0, 0, Math.PI * 2);
+      ctx.fill();
+    } else if (e.type === 'line') {
+      ctx.strokeStyle = e.color;
+      ctx.lineWidth = e.thickness || 4;
+      ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(e.x + e.w, e.y + e.h); ctx.stroke();
+    }
+    ctx.restore();
+  });
+
+  const sel = state.elements.find(e => e.id === state.selected);
+  if (sel) {
+    const b = bounds(sel);
+    ctx.save();
+    ctx.strokeStyle = '#D4AF37';
+    ctx.lineWidth = 2 / (canvas.width / parseFloat(canvas.style.width || canvas.width));
+    ctx.setLineDash([8, 6]);
+    ctx.strokeRect(b.x - 6, b.y - 6, b.w + 12, b.h + 12);
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#D4AF37';
+    ctx.fillRect(b.x + b.w + 2, b.y + b.h + 2, 14, 14);
+    ctx.restore();
+  }
+  fitCanvas();
+  document.getElementById('elCount').textContent = state.elements.length;
+  document.getElementById('dimInfo').textContent = state.w + ' × ' + state.h;
+  const s = state.elements.find(e => e.id === state.selected);
+  document.getElementById('selInfo').textContent = s ? s.type : 'none';
+}
+
+function addElement(e) {
+  e.id = state.seq++;
+  state.elements.push(e);
+  state.selected = e.id;
+  render();
+  renderProps();
+}
+
+function defaultText(type) {
+  const base = { type: 'text', x: state.w / 2, y: state.h / 2, color: '#1A1A1A', align: 'center', family: "'Helvetica Neue',Arial,sans-serif", spacing: 0, opacity: 1 };
+  if (type === 'heading') return { ...base, text: 'YOUR HEADING', size: 72, weight: 700, spacing: 2, y: state.h * 0.3 };
+  if (type === 'subheading') return { ...base, text: 'Your subheading', size: 40, weight: 600, spacing: 1, y: state.h * 0.45 };
+  return { ...base, text: 'Write your copy here.\nDouble-click to edit.', size: 26, weight: 400, align: 'left', x: state.w * 0.15, y: state.h * 0.6 };
+}
+
+document.querySelectorAll('[data-add]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.add;
+    if (t === 'heading' || t === 'subheading' || t === 'body') return addElement(defaultText(t));
+    if (t === 'rect') return addElement({ type: 'rect', x: state.w * 0.2, y: state.h * 0.4, w: state.w * 0.6, h: 8, color: '#D4AF37', opacity: 1 });
+    if (t === 'ellipse') return addElement({ type: 'ellipse', x: state.w * 0.35, y: state.h * 0.4, w: state.w * 0.3, h: state.w * 0.3, color: '#D4AF37', opacity: 1 });
+    if (t === 'line') return addElement({ type: 'line', x: state.w * 0.2, y: state.h * 0.5, w: state.w * 0.6, h: 0, color: '#D4AF37', thickness: 4, opacity: 1 });
+  });
+});
+
+const logoNames = { primary: 'Primary Badge', dark: 'Gold / Dark Badge', mono: 'Mono Badge', wordmark: 'Wordmark', lockupH: 'Horizontal Lockup', lockupV: 'Stacked Lockup' };
+const logoRatios = { primary: 1, dark: 1, mono: 1, wordmark: 2240 / 440, lockupH: 2400 / 680, lockupV: 1680 / 1320 };
+document.querySelectorAll('[data-logo]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const k = btn.dataset.logo;
+    const targetW = Math.min(state.w * 0.5, 700);
+    const h = targetW / logoRatios[k];
+    addElement({ type: 'image', src: LOGO_DATA[k], name: logoNames[k], x: (state.w - targetW) / 2, y: (state.h - h) / 2, w: targetW, h, opacity: 1 });
+  });
+});
+
+document.getElementById('upload').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const targetW = Math.min(state.w * 0.7, im.width);
+      addElement({ type: 'image', src: rd.result, name: f.name, x: (state.w - targetW) / 2, y: state.h / 2 - targetW * im.height / im.width / 2, w: targetW, h: targetW * im.height / im.width, opacity: 1 });
+    };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+  e.target.value = '';
+});
+document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('upload').click());
+
+document.querySelectorAll('.sw').forEach(sw => {
+  sw.addEventListener('click', () => { state.bg = sw.dataset.bg; render(); });
+});
+document.getElementById('bgCustom').addEventListener('input', e => { state.bg = e.target.value; render(); });
+
+function applySize() {
+  const w = Math.max(50, parseInt(document.getElementById('cw').value) || 1080);
+  const h = Math.max(50, parseInt(document.getElementById('ch').value) || 1350);
+  state.w = w; state.h = h;
+  document.getElementById('preset').value = w + 'x' + h;
+  render();
+}
+document.getElementById('applySize').addEventListener('click', applySize);
+document.getElementById('preset').addEventListener('change', e => {
+  const [w, h] = e.target.value.split('x').map(Number);
+  state.w = w; state.h = h;
+  document.getElementById('cw').value = w;
+  document.getElementById('ch').value = h;
+  render();
+});
+
+function renderProps() {
+  const box = document.getElementById('props');
+  const e = state.elements.find(x => x.id === state.selected);
+  if (!e) { box.innerHTML = '<div class="empty">Nothing selected. Click an element on the canvas.</div>'; return; }
+  const fld = (label, html) => `<label class="field">${label}</label>${html}`;
+  let html = fld('Opacity', `<input type="range" min="0" max="1" step="0.05" value="${e.opacity == null ? 1 : e.opacity}" data-p="opacity" />`);
+  if (e.type === 'text') {
+    html += fld('Text', `<textarea data-p="text">${e.text.replace(/</g,'&lt;')}</textarea>`);
+    html += fld('Font size', `<input type="number" min="8" max="600" value="${e.size}" data-p="size" />`);
+    html += fld('Colour', `<input type="color" value="${e.color}" data-p="color" />`);
+    html += fld('Weight', `<select data-p="weight"><option value="400"${e.weight==400?' selected':''}>Regular</option><option value="600"${e.weight==600?' selected':''}>Semibold</option><option value="700"${e.weight==700?' selected':''}>Bold</option></select>`);
+    html += fld('Align', `<select data-p="align"><option value="left"${e.align=='left'?' selected':''}>Left</option><option value="center"${e.align=='center'?' selected':''}>Centre</option><option value="right"${e.align=='right'?' selected':''}>Right</option></select>`);
+    html += fld('Letter spacing (px)', `<input type="number" value="${e.spacing||0}" data-p="spacing" />`);
+    html += fld('Font', `<select data-p="family"><option value="'Helvetica Neue',Arial,sans-serif">Sans</option><option value="Georgia,serif"${e.family.includes('Georgia')?' selected':''}>Serif</option><option value="'Courier New',monospace"${e.family.includes('Courier')?' selected':''}>Mono</option></select>`);
+  } else if (e.type === 'image') {
+    html += fld('Asset', `<input type="text" value="${(e.name||'').replace(/</g,'&lt;')}" disabled />`);
+    html += `<div style="display:flex;gap:6px">${fld('Width',`<input type="number" value="${Math.round(e.w)}" data-p="w" />`)}${fld('Height',`<input type="number" value="${Math.round(e.h)}" data-p="h" />`)}</div>`;
+  } else {
+    if (e.type !== 'line') html += `<div style="display:flex;gap:6px">${fld('Width',`<input type="number" value="${Math.round(e.w)}" data-p="w" />`)}${fld('Height',`<input type="number" value="${Math.round(e.h)}" data-p="h" />`)}</div>`;
+    html += fld('Colour', `<input type="color" value="${e.color}" data-p="color" />`);
+    if (e.type === 'line') html += fld('Thickness', `<input type="number" min="1" value="${e.thickness||4}" data-p="thickness" />`);
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('[data-p]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const p = inp.dataset.p;
+      let v = inp.value;
+      if (['size','w','h','opacity','spacing','thickness'].includes(p)) v = parseFloat(v);
+      if (p === 'weight') v = parseInt(v);
+      e[p] = v;
+      render();
+    });
+  });
+}
+
+function pointFromEvent(ev) {
+  const r = canvas.getBoundingClientRect();
+  const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+  const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+  return { x: (clientX - r.left) * (state.w / r.width), y: (clientY - r.top) * (state.h / r.height) };
+}
+
+function hitTest(p) {
+  for (let i = state.elements.length - 1; i >= 0; i--) {
+    const e = state.elements[i];
+    const b = bounds(e);
+    if (p.x >= b.x - 8 && p.x <= b.x + b.w + 8 && p.y >= b.y - 8 && p.y <= b.y + b.h + 8) return e;
+  }
+  return null;
+}
+
+let drag = null;
+function onDown(ev) {
+  const p = pointFromEvent(ev);
+  const sel = state.elements.find(e => e.id === state.selected);
+  if (sel) {
+    const b = bounds(sel);
+    if (p.x >= b.x + b.w - 4 && p.x <= b.x + b.w + 20 && p.y >= b.y + b.h - 4 && p.y <= b.y + b.h + 20) {
+      drag = { mode: 'resize', e: sel, start: p, w: b.w, h: b.h, size: sel.size };
+      ev.preventDefault(); return;
+    }
+  }
+  const hit = hitTest(p);
+  state.selected = hit ? hit.id : null;
+  if (hit) drag = { mode: 'move', e: hit, dx: p.x - hit.x, dy: p.y - hit.y };
+  render(); renderProps();
+}
+function onMove(ev) {
+  if (!drag) return;
+  const p = pointFromEvent(ev);
+  if (drag.mode === 'move') {
+    drag.e.x = p.x - drag.dx;
+    drag.e.y = p.y - drag.dy;
+  } else {
+    const sx = Math.max(0.05, p.x / Math.max(1, drag.start.x || 1));
+    const sy = Math.max(0.05, p.y / Math.max(1, drag.start.y || 1));
+    if (drag.e.type === 'text') drag.e.size = Math.max(8, drag.size * sx);
+    else { drag.e.w = Math.max(10, drag.w * sx); drag.e.h = Math.max(2, drag.h * sy); }
+  }
+  render();
+}
+function onUp() { drag = null; }
+canvas.addEventListener('mousedown', onDown);
+window.addEventListener('mousemove', onMove);
+window.addEventListener('mouseup', onUp);
+canvas.addEventListener('touchstart', onDown, { passive:false });
+window.addEventListener('touchmove', onMove, { passive:false });
+window.addEventListener('touchend', onUp);
+canvas.addEventListener('dblclick', () => {
+  const e = state.elements.find(x => x.id === state.selected);
+  if (e && e.type === 'text') {
+    const v = prompt('Edit text:', e.text);
+    if (v != null) { e.text = v; render(); renderProps(); }
+  }
+});
+window.addEventListener('keydown', ev => {
+  if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) return;
+  const e = state.elements.find(x => x.id === state.selected);
+  if (!e) return;
+  if (ev.key === 'Delete' || ev.key === 'Backspace') {
+    state.elements = state.elements.filter(x => x.id !== state.selected);
+    state.selected = null; render(); renderProps(); ev.preventDefault();
+  }
+  const nudge = { ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1] }[ev.key];
+  if (nudge) { e.x += nudge[0] * 5; e.y += nudge[1] * 5; render(); ev.preventDefault(); }
+});
+
+function removeSel() {
+  state.elements = state.elements.filter(x => x.id !== state.selected);
+  state.selected = null; render(); renderProps();
+}
+function layer(delta) {
+  const i = state.elements.findIndex(x => x.id === state.selected);
+  if (i < 0) return;
+  const j = Math.max(0, Math.min(state.elements.length - 1, i + delta));
+  const [it] = state.elements.splice(i, 1);
+  state.elements.splice(j, 0, it);
+  render();
+}
+function duplicate() {
+  const e = state.elements.find(x => x.id === state.selected);
+  if (!e) return;
+  const copy = { ...e, id: state.seq++, x: e.x + 20, y: e.y + 20 };
+  state.elements.push(copy);
+  state.selected = copy.id;
+  render(); renderProps();
+}
+document.getElementById('delete').addEventListener('click', removeSel);
+document.getElementById('layerUp').addEventListener('click', () => layer(1));
+document.getElementById('layerDown').addEventListener('click', () => layer(-1));
+document.getElementById('duplicate').addEventListener('click', duplicate);
+
+function exportImage(type) {
+  const c = document.createElement('canvas');
+  c.width = state.w; c.height = state.h;
+  const cx = c.getContext('2d');
+  if (state.bg !== 'transparent' && type === 'jpeg') {
+    cx.fillStyle = state.bg; cx.fillRect(0, 0, state.w, state.h);
+  } else if (state.bg !== 'transparent') {
+    cx.fillStyle = state.bg; cx.fillRect(0, 0, state.w, state.h);
+  }
+  // Reuse the same drawing by temporarily rendering to the export context.
+  const original = canvas.getContext('2d');
+  state.elements.forEach(e => {
+    cx.save();
+    cx.globalAlpha = e.opacity == null ? 1 : e.opacity;
+    if (e.type === 'text') {
+      cx.fillStyle = e.color; cx.font = `${e.weight} ${e.size}px ${e.family}`;
+      cx.textAlign = e.align; cx.textBaseline = 'top'; cx.letterSpacing = (e.spacing||0)+'px';
+      e.text.split('\n').forEach((line,i)=>cx.fillText(line,e.x,e.y+i*e.size*1.22));
+    } else if (e.type === 'image') {
+      const im = getImage(e.src);
+      if (im.complete && im.naturalWidth) cx.drawImage(im, e.x, e.y, e.w, e.h);
+    } else if (e.type === 'rect') { cx.fillStyle = e.color; cx.fillRect(e.x,e.y,e.w,e.h); }
+    else if (e.type === 'ellipse') { cx.fillStyle=e.color; cx.beginPath(); cx.ellipse(e.x+e.w/2,e.y+e.h/2,Math.abs(e.w/2),Math.abs(e.h/2),0,0,Math.PI*2); cx.fill(); }
+    else if (e.type === 'line') { cx.strokeStyle=e.color; cx.lineWidth=e.thickness||4; cx.lineCap='round'; cx.beginPath(); cx.moveTo(e.x,e.y); cx.lineTo(e.x+e.w,e.y+e.h); cx.stroke(); }
+    cx.restore();
+  });
+  const a = document.createElement('a');
+  a.href = c.toDataURL(type === 'jpeg' ? 'image/jpeg' : 'image/png', 0.95);
+  a.download = 'crown-grove-design-' + state.w + 'x' + state.h + '.' + (type === 'jpeg' ? 'jpg' : 'png');
+  document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById('exportPng').addEventListener('click', () => exportImage('png'));
+document.getElementById('exportJpg').addEventListener('click', () => exportImage('jpeg'));
+
+document.getElementById('saveJson').addEventListener('click', () => {
+  const data = JSON.stringify({ w: state.w, h: state.h, bg: state.bg, elements: state.elements }, null, 2);
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+  a.download = 'crown-grove-design.json';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+document.getElementById('loadJson').addEventListener('click', () => {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'application/json';
+  inp.onchange = () => {
+    const f = inp.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      try {
+        const d = JSON.parse(rd.result);
+        state.w = d.w; state.h = d.h; state.bg = d.bg;
+        state.elements = d.elements;
+        state.selected = null;
+        document.getElementById('cw').value = state.w;
+        document.getElementById('ch').value = state.h;
+        render(); renderProps();
+      } catch (err) { alert('Invalid design file.'); }
+    };
+    rd.readAsText(f);
+  };
+  inp.click();
+});
+
+window.addEventListener('resize', fitCanvas);
+render();
+</script>
+</body>
+</html>

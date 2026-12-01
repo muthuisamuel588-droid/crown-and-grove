@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1350" width="1080" height="1350" role="img" aria-label="Crown and Grove services and pricing poster">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B4D3E"/>
+      <stop offset="100%" stop-color="#0A1F18"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8CC7A"/>
+      <stop offset="100%" stop-color="#C8A951"/>
+    </linearGradient>
+  </defs>
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+
+  <g fill="none" stroke="url(#gold)" stroke-width="1.2" opacity="0.08">
+    <circle cx="980" cy="90" r="200"/><circle cx="980" cy="90" r="320"/><circle cx="980" cy="90" r="440"/>
+  </g>
+
+  <!-- header -->
+  <g font-family="'Helvetica Neue',Arial,sans-serif">
+    <text x="90" y="96" font-size="18" font-weight="700" letter-spacing="7" fill="#D4AF37">CROWN &amp; GROVE</text>
+    <text x="90" y="176" font-size="62" font-weight="600" letter-spacing="1" fill="#FFFFFF">SERVICES &amp; PRICING</text>
+    <text x="92" y="222" font-size="21" fill="#B9CDC4">Every engagement is tailored — no fixed packages, just the right work for you.</text>
+    <line x1="92" y1="256" x2="988" y2="256" stroke="#D4AF37" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <!-- service rows -->
+  <g font-family="'Helvetica Neue',Arial,sans-serif">
+    <!-- 01 -->
+    <text x="92" y="342" font-size="30" font-weight="700" fill="#D4AF37">01</text>
+    <text x="168" y="342" font-size="40" font-weight="600" fill="#FFFFFF">Brand Strategy</text>
+    <text x="168" y="382" font-size="21" fill="#B9CDC4">Positioning, research, messaging &amp; direction.</text>
+    <rect x="792" y="310" width="196" height="46" rx="2" fill="none" stroke="#D4AF37" stroke-width="1.6"/>
+    <text x="890" y="340" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D4AF37">CUSTOM QUOTE</text>
+    <line x1="92" y1="416" x2="988" y2="416" stroke="#D4AF37" stroke-width="1" opacity="0.25"/>
+
+    <!-- 02 -->
+    <text x="92" y="492" font-size="30" font-weight="700" fill="#D4AF37">02</text>
+    <text x="168" y="492" font-size="40" font-weight="600" fill="#FFFFFF">Identity &amp; Design</text>
+    <text x="168" y="532" font-size="21" fill="#B9CDC4">Brand systems, visual identity &amp; art direction.</text>
+    <rect x="792" y="460" width="196" height="46" rx="2" fill="none" stroke="#D4AF37" stroke-width="1.6"/>
+    <text x="890" y="490" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D4AF37">CUSTOM QUOTE</text>
+    <line x1="92" y1="566" x2="988" y2="566" stroke="#D4AF37" stroke-width="1" opacity="0.25"/>
+
+    <!-- 03 -->
+    <text x="92" y="642" font-size="30" font-weight="700" fill="#D4AF37">03</text>
+    <text x="168" y="642" font-size="40" font-weight="600" fill="#FFFFFF">Digital Experiences</text>
+    <text x="168" y="682" font-size="21" fill="#B9CDC4">Websites, products &amp; interfaces that perform.</text>
+    <rect x="792" y="610" width="196" height="46" rx="2" fill="none" stroke="#D4AF37" stroke-width="1.6"/>
+    <text x="890" y="640" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D4AF37">CUSTOM QUOTE</text>
+    <line x1="92" y1="716" x2="988" y2="716" stroke="#D4AF37" stroke-width="1" opacity="0.25"/>
+
+    <!-- 04 -->
+    <text x="92" y="792" font-size="30" font-weight="700" fill="#D4AF37">04</text>
+    <text x="168" y="792" font-size="40" font-weight="600" fill="#FFFFFF">Marketing &amp; Content</text>
+    <text x="168" y="832" font-size="21" fill="#B9CDC4">Campaigns, content &amp; growth that compounds.</text>
+    <rect x="792" y="760" width="196" height="46" rx="2" fill="none" stroke="#D4AF37" stroke-width="1.6"/>
+    <text x="890" y="790" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="2.5" fill="#D4AF37">CUSTOM QUOTE</text>
+    <line x1="92" y1="866" x2="988" y2="866" stroke="#D4AF37" stroke-width="2" opacity="0.7"/>
+  </g>
+
+  <!-- note -->
+  <g font-family="'Helvetica Neue',Arial,sans-serif" text-anchor="middle">
+    <text x="540" y="940" font-family="Georgia,serif" font-style="italic" font-size="27" fill="#D4AF37">Good work starts with a conversation.</text>
+    <text x="540" y="982" font-size="19" fill="#B9CDC4">Tell us what you're building and we'll shape a proposal around it.</text>
+    <text x="540" y="1014" font-size="19" fill="#B9CDC4">Scale, timeline and goals — all built to fit.</text>
+  </g>
+
+  <!-- CTA -->
+  <rect x="390" y="1070" width="300" height="58" rx="2" fill="none" stroke="#D4AF37" stroke-width="2"/>
+  <text x="540" y="1108" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="5" fill="#D4AF37">LET'S TALK</text>
+
+  <text x="540" y="1190" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="19" font-weight="500" letter-spacing="4" fill="#D4AF37">WHERE STRATEGY MEETS CREATION</text>
+  <text x="540" y="1260" text-anchor="middle" font-family="'Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" letter-spacing="6" fill="#8FB3A4">CROWN &amp; GROVE</text>
+</svg>

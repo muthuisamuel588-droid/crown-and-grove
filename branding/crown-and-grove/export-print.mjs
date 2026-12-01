@@ -11,6 +11,7 @@ const jobs = [
   { dir: 'poster',            file: 'poster-01-about.svg',    sizes: [[1080,1350],[2160,2700]] },
   { dir: 'poster',            file: 'poster-02-services.svg', sizes: [[1080,1350],[2160,2700]] },
   { dir: 'poster',            file: 'poster-03-cta.svg',      sizes: [[1080,1350],[2160,2700]] },
+  { dir: 'poster',            file: 'poster-04-services-pricing.svg', sizes: [[1080,1350],[2160,2700]] },
 ];
 
 for (const job of jobs) {
