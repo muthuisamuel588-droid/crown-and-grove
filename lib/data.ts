@@ -121,9 +121,12 @@ export type Project = {
   summary: string;
   result: string;
   accent: string;
+  slug?: string;
+  image?: string;
 };
 
 export const projects: Project[] = [
+  { title: "4-bedroom residential concept", client: "Private residential concept (details withheld)", category: "Architecture", summary: "A cost-conscious single-storey home concept: four bedrooms, open living and dining, grouped wet areas, kitchen and store, and a front verandah — shown as a dimensioned plan and interactive massing study.", result: "An early-stage layout prepared for discussion, costing and approval planning. Final structural and architectural drawings by registered professionals remain required.", accent: "from-brand-500 to-ink-900", slug: "residential-4br-concept", image: "/work/residential-4br-floor-plan.svg" },
   { title: "Crown & Grove rebrand and name system", client: "Crown & Grove (own brand)", category: "Branding", summary: "A full identity refresh built around the Crown & Grove name — ten logo directions explored, Concept 04 selected, then a complete kit of lockups, wordmarks, favicon, mono mark, brand board, posters, ads and wallpapers.", result: "One consistent identity across web, social and print, anchored by ink, gold and cream and the taglines 'Where Strategy Meets Creation' and 'Design. Build. Grow.'.", accent: "from-brand-500 to-ink-900" },
   { title: "Hospital management system", client: "Private healthcare client (name withheld)", category: "Software", summary: "A full patient-management web application covering registration, appointments, beds, consultations, lab requests, pharmacy stock and billing, with role-based access for clinical and administrative teams.", result: "Built and packaged as an offline-capable system with scheduled backups and an optional cloud mirror. Patient records and system access remain in the client's private infrastructure.", accent: "from-brand-700 to-ink-950" },
   { title: "School operating system", client: "Private school (name withheld)", category: "Software", summary: "Student and staff records, timetable and attendance, exams and report cards, M-Pesa fee collection, library management and a parent portal brought into one hosted platform.", result: "Delivered as a packaged web system with backups and an internal-server option. Student and parent data stays under the school's control.", accent: "from-brand-600 to-ink-900" },
