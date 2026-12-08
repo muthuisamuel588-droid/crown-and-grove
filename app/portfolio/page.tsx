@@ -4,7 +4,7 @@ import PortfolioGrid from "@/components/PortfolioGrid";
 
 export const metadata: Metadata = {
   title: "Our Work",
-  description: "A selection of brands, architecture concepts, websites, POS systems and campaigns designed and built by Crown & Grove.",
+  description: "A selection of brands, architecture concepts, websites, POS systems and live demos designed and built by Crown & Grove.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -19,7 +19,7 @@ export default function PortfolioPage() {
             Work that <span className="text-gradient-animated">earns its place.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
-            A look at what we have designed, built and grown — from brands and websites to POS systems and residential architecture concepts. Client names are withheld where confidentiality was requested, and early R&D concepts are labelled as such — the work speaks for itself.
+            A look at what we have designed, built and grown — from brands and websites to POS systems and residential architecture concepts. Selected projects include a live demo you can explore; secure client systems show a sign-in, with credentials shared on request. Client names are withheld where confidentiality was requested.
           </p>
         </div>
       </section>

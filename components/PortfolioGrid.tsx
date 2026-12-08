@@ -54,13 +54,31 @@ function ProjectCard({ project }: { project: Project }) {
           <span className="mt-0.5 text-accent-400">↗</span>
           <p className="text-xs leading-relaxed text-slate-300">{project.result}</p>
         </div>
-        {href && (
-          <Link
-            href={href}
-            className="mt-4 inline-flex text-xs font-semibold text-accent-400 transition-colors hover:text-white"
-          >
-            View case study <span aria-hidden>→</span>
-          </Link>
+        {(href || project.demo) && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+            {href && (
+              <Link
+                href={href}
+                className="inline-flex text-xs font-semibold text-accent-400 transition-colors hover:text-white"
+              >
+                View case study <span aria-hidden>→</span>
+              </Link>
+            )}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${project.demoLabel ?? "Open demo"} for ${project.title} (opens in a new tab)`}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-accent-400 transition-colors hover:text-white"
+              >
+                {project.demoLabel ?? "Open demo"} <span aria-hidden>↗</span>
+              </a>
+            )}
+          </div>
+        )}
+        {project.demo && project.demoNote && (
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{project.demoNote}</p>
         )}
       </div>
     </article>
